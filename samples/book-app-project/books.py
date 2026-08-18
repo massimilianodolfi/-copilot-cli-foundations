@@ -37,6 +37,18 @@ class BookCollection:
             json.dump([asdict(b) for b in self.books], f, indent=2)
 
     def add_book(self, title: str, author: str, year: int) -> Book:
+        """Add a new book to the collection.
+
+        Raises:
+            ValueError: If title is not a string, or is empty or whitespace-only.
+        """
+        if not isinstance(title, str):
+            raise ValueError("Title must be a string.")
+
+        title = title.strip()
+        if not title:
+            raise ValueError("Title cannot be empty or whitespace-only.")
+
         book = Book(title=title, author=author, year=year)
         self.books.append(book)
         self.save_books()
@@ -46,6 +58,7 @@ class BookCollection:
         return self.books
 
     def find_book_by_title(self, title: str) -> Optional[Book]:
+        title = title.strip()
         for book in self.books:
             if book.title.lower() == title.lower():
                 return book

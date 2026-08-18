@@ -132,3 +132,11 @@ Return to Terminal 1:
 We discovered the `code-checklist` skill, triggered it with a natural prompt, confirmed that Copilot used it, and compared its structured review with a no-custom-instructions baseline.
 
 You have completed the workshop.
+
+### Bonus: Other Skills in This Repo
+
+`code-checklist` is not the only skill available. Run `/skills list` to see the full set, including `weekly-ai-report` — an on-demand skill that researches recent GitHub Copilot CLI updates and saves a beginner-friendly summary to `reports/YYYY-MM-DD-ai-report.md`. Try it with a prompt like:
+
+```text
+Generate this week's AI report on Copilot CLI updates.
+```
